@@ -5,6 +5,7 @@ public class Teleporte : MonoBehaviour
     public Transform destinojogador;
     
     public Transform Inimigo;
+    public Transform destinoInimigo;
 
 
     private void OnTriggerEnter(Collider other)
@@ -21,8 +22,7 @@ public class Teleporte : MonoBehaviour
             jogador.transform.rotation = destinojogador.rotation;
             Debug.Log("Destino: " + destinojogador.eulerAngles);
             Debug.Log("Jogador: " + jogador.transform.eulerAngles);
-            Inimigo.transform.rotation = destinojogador.rotation;
-       
+            Inimigo.transform.rotation = destinoInimigo.rotation;
 
             jogador.enabled = true;
 

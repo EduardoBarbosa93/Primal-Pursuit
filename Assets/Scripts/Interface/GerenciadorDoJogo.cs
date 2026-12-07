@@ -7,9 +7,13 @@ using UnityEngine.SceneManagement;
 public class GerenciadorDoJogo : MonoBehaviour
 {
     public static GerenciadorDoJogo instancia;
+    public Porta vitoriaPorta;
     public TextMeshProUGUI textoPontuacao;
     private int pontuacao = 0;
     public GameObject painelOpcoesMenu;
+
+    public GameObject Vitoria;
+    public bool PortaAberta = false;
 
     private Morte gameover;
 
@@ -26,6 +30,8 @@ public class GerenciadorDoJogo : MonoBehaviour
     {
         AtualizarTexto();
         Time.timeScale = 1f;
+        vitoriaPorta = FindAnyObjectByType<Porta>();
+        Debug.Log(vitoriaPorta);
     }
     public void AdicionarPontos(int quantidade)
     {
@@ -40,6 +46,7 @@ public class GerenciadorDoJogo : MonoBehaviour
     public void VoltarMenuPrincipal()
     {
         SceneManager.LoadScene("MenuPrincipal");
+        Time.timeScale = 1f;
     }
 
     public void AbrirOpcoes()
@@ -69,4 +76,26 @@ public class GerenciadorDoJogo : MonoBehaviour
         gameover.gameover = false;
         Debug.Log("game over: " + gameover.gameover);
     }
+    private void Update()
+    {
+        if (pontuacao >= 10)
+        {
+            PortaAberta = true;
+            Debug.Log("Porta Aberta: " + PortaAberta);
+        }
+        if (vitoriaPorta.vitoria)
+        {
+            Vitoria.SetActive(true);
+            Time.timeScale = 0f;
+        }
+
+        if (Vitoria.activeSelf)
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                VoltarMenuPrincipal();
+            }
+        }
+    }
+    
 }
