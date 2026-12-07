@@ -5,7 +5,7 @@ public class Porta : MonoBehaviour
     public Transform porta;
     private float posicaoInicial;
     private float posicaoFinal;
-    public bool vitoria = false;
+    public GameObject colisao;
 
     private GerenciadorDoJogo Vencer;
     void Start()
@@ -14,6 +14,7 @@ public class Porta : MonoBehaviour
         posicaoInicial = porta.rotation.eulerAngles.y;
         posicaoFinal = porta.rotation.eulerAngles.y + 90f;
         porta.transform.position = new Vector3(porta.position.x, porta.position.y, porta.position.z);
+        colisao.SetActive(false);
     }
     void Update()
     {
@@ -28,17 +29,12 @@ public class Porta : MonoBehaviour
             Debug.Log("Porta Aberta: " + Vencer.PortaAberta);
             porta.transform.rotation = Quaternion.Euler(porta.rotation.eulerAngles.x, posicaoFinal, porta.rotation.eulerAngles.z);
             porta.transform.position = new Vector3(-249f, 4.7f, -42f);
-            
+            colisao.SetActive(true);
+
 
         }
        
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if(other.CompareTag("Player"))
-        {
-            vitoria = true;
-        }
-    }
+   
 }

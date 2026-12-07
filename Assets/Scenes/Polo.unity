@@ -361,7 +361,7 @@ MonoBehaviour:
   jogador: {fileID: 757196906}
   velocidade: 20
   distanciaJogador: 20
-  jogadorvida: 3
+  jogadorvida: 6
 --- !u!4 &65243092 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7aaecb407dd6c37488efb2fb07a1c1e8, type: 3}
@@ -7374,10 +7374,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d67a91895652c94d8b1172f339a1076, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GerenciadorDoJogo
-  vitoriaPorta: {fileID: 1754136156}
+  portaVitoria: {fileID: 1770615055}
   textoPontuacao: {fileID: 666894395}
   painelOpcoesMenu: {fileID: 1235753846}
-  Vitoria: {fileID: 284209837}
+  VitoriaTela: {fileID: 284209837}
   PortaAberta: 0
 --- !u!4 &1713584254
 Transform:
@@ -7637,6 +7637,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1068231335}
+  - {fileID: 1770615054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1754136156
@@ -7652,7 +7653,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Porta
   porta: {fileID: 1068231335}
-  vitoria: 0
+  colisao: {fileID: 1770615052}
 --- !u!65 &1754136157
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7674,6 +7675,73 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.315094, y: 7.311105, z: 4.0468597}
   m_Center: {x: 0.342453, y: 3.1555524, z: 0.23289871}
+--- !u!1 &1770615052
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1770615054}
+  - component: {fileID: 1770615053}
+  - component: {fileID: 1770615055}
+  m_Layer: 0
+  m_Name: Vitoria
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1770615053
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770615052}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.958633, y: 6.9660015, z: 3.9333458}
+  m_Center: {x: -5.9793167, y: 2.9830008, z: 0.50504494}
+--- !u!4 &1770615054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770615052}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1754136155}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1770615055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770615052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f63800084be2d0942b0dc69bb02d37ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Vitoria
+  vitoria: 0
 --- !u!1 &1771877023
 GameObject:
   m_ObjectHideFlags: 0
